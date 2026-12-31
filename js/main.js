@@ -7,7 +7,7 @@ const projects = [
     description:
       "Sitio personal de alto rendimiento, responsive y accesible. Hecho sin frameworks para demostrar dominio técnico avanzado de HTML, CSS y JavaScript moderno.",
     stack: ["HTML5", "CSS3 Moderno", "JavaScript", "Formspree"],
-    demoUrl: "",
+    demoUrl: "https://juancastro-ruiz.vercel.app/",
     repoUrl: "",
     privateCode: false,
   },
@@ -19,7 +19,7 @@ const projects = [
     description:
       "Aplicación web empresarial para gestión de propiedad horizontal y hotelera: autenticación por roles (Admin, Recepcionista, Propietario), módulo completo de usuarios con gestión de credenciales y base de datos relacional en la nube.",
     stack: ["Node.js", "Express", "PostgreSQL (Neon)", "JWT", "Vercel & Render"],
-    demoUrl: "",
+    demoUrl: "https://control-hotel.vercel.app/",
     repoUrl: "",
     privateCode: true,
   },
@@ -31,7 +31,7 @@ const projects = [
     description:
       "Plataforma web integral para congregación con panel administrativo privado protegido con JWT y roles de usuario. Incluye gestión en tiempo real de prédicas, eventos, solicitudes ministeriales y módulo contable con reportes exportables.",
     stack: ["Node.js", "Express", "PostgreSQL (Neon)", "Tailwind CSS", "JWT Security"],
-    demoUrl: "",
+    demoUrl: "https://jehovaesgloria.vercel.app/",
     repoUrl: "",
     privateCode: true,
   },
@@ -44,8 +44,8 @@ const projects = [
       "Plataforma web para equipos y bandas: gestión de grupos, roles y permisos, calendarios con bloqueos de disponibilidad, armado de setlists, transposición en vivo (Stage Mode), afinador y exportación a PDF.",
     stack: ["Next.js", "React", "TypeScript", "ChordPro", "PostgreSQL"],
     demoUrl: "",
-    repoUrl: "",
-    privateCode: true,
+    repoUrl: "https://github.com/Juancastro-15/cuestage",
+    privateCode: false,
   },
 ];
 
