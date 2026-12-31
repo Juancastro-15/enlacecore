@@ -43,8 +43,8 @@ const projects = [
     description:
       "Plataforma web para equipos y bandas: gestión de grupos, roles y permisos, calendarios con bloqueos de disponibilidad, armado de setlists, transposición en vivo (Stage Mode), afinador y exportación a PDF.",
     stack: ["Next.js", "React", "TypeScript", "ChordPro", "PostgreSQL"],
-    demoUrl: "",
-    repoUrl: "https://github.com/Juancastro-15/cuestage",
+    demoUrl: "https://cuestage-two.vercel.app/",
+    repoUrl: "",
     privateCode: false,
   },
 ];
