@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enlace Core | Tecnología &amp; Desarrollo</title>
+  <meta name="description" content="Software modular, sistemas en la nube y QA para operar y escalar sin fricción." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Enlace Core inicio">
+        <img src="assets/logo-enlace-core.jpg" alt="Logo Enlace Core" class="brand-logo" />
+        <span class="brand-text">
+          <strong>ENLACE CORE</strong>
+          <small>Tecnología &amp; Desarrollo</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        ☰
+      </button>
+
+      <nav id="main-nav" class="nav" aria-label="Navegación principal">
+        <a href="#capacidades">Capacidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto" class="btn btn-sm">Agendar demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Arquitectura · Cloud · QA</span>
+          <h1>Software modular, sistemas en la nube y QA para operar y escalar sin fricción.</h1>
+          <p class="lead">
+            En <strong>Enlace Core</strong> desarrollamos software estructurado, aplicaciones web y sistemas de gestión
+            diseñados sobre núcleos reutilizables que se adaptan rápidamente a la operación de cada cliente.
+          </p>
+          <p class="muted">
+            Contamos con soluciones activas en gestión hotelera y propiedad horizontal, además de desarrollo web,
+            arquitectura de bases de datos, mantenimiento evolutivo y pruebas de calidad (QA) para garantizar
+            estabilidad en producción.
+          </p>
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+            <a href="#contacto" class="btn btn-ghost">Escríbenos y agenda una demo</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen de soluciones">
+          <img src="assets/banner-enlace-core.jpg" alt="Banner Enlace Core" class="hero-banner" />
+          <ul class="pill-list">
+            <li>Gestión hotelera</li>
+            <li>Propiedad horizontal</li>
+            <li>Bases de datos &amp; APIs</li>
+            <li>QA &amp; estabilidad</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="capacidades" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Capacidades principales</h2>
+          <p>Núcleos reutilizables pensados para edificios, hoteles, negocios y productos propios.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Software modular &amp; Web</h3>
+            <p>Aplicaciones y paneles operativos con roles, trazabilidad y despliegue continuo.</p>
+          </article>
+          <article class="card">
+            <h3>Datos &amp; Nube</h3>
+            <p>Modelado relacional (PostgreSQL/MySQL), servicios seguros y arquitectura escalable.</p>
+          </article>
+          <article class="card">
+            <h3>QA &amp; Mantenimiento</h3>
+            <p>Pruebas funcionales, regresión y evolución continua sin romper la operación.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Proyectos publicados</h2>
+          <div class="filters" role="group" aria-label="Filtrar proyectos">
+            <button type="button" class="filter-btn is-active" data-filter="all">Todos</button>
+            <button type="button" class="filter-btn" data-filter="web">Web &amp; UI</button>
+            <button type="button" class="filter-btn" data-filter="saas">Sistemas &amp; SaaS</button>
+            <button type="button" class="filter-btn" data-filter="music">Productos</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container contact-box">
+        <div>
+          <h2>¿Buscas digitalizar un edificio, hotel, negocio o proyecto propio?</h2>
+          <p class="muted">Escríbenos y agenda una demo. Te respondemos con alcance técnico y tiempos estimados.</p>
+          <div data-fs-success></div>
+          <div data-fs-error></div>
+        </div>
+
+        <form id="demo-form" action="https://formspree.io/f/mzegwjpe" method="POST" class="form">
+          <label>
+            Nombre o empresa
+            <input type="text" name="name" required placeholder="Ej. Administración Torre Norte" data-fs-field />
+            <span data-fs-error="name" class="form-error"></span>
+          </label>
+          <label>
+            Correo electrónico
+            <input type="email" name="email" required placeholder="contacto@empresa.com" data-fs-field />
+            <span data-fs-error="email" class="form-error"></span>
+          </label>
+          <label>
+            Tipo de proyecto
+            <select name="project_type" data-fs-field>
+              <option value="Propiedad horizontal / Edificio">Propiedad horizontal / Edificio</option>
+              <option value="Gestión hotelera">Gestión hotelera</option>
+              <option value="Aplicación web / SaaS">Aplicación web / SaaS</option>
+              <option value="QA / Auditoría">QA / Auditoría</option>
+            </select>
+          </label>
+          <label>
+            Detalles
+            <textarea name="message" rows="3" required placeholder="Cuéntanos qué necesitas resolver..." data-fs-field></textarea>
+            <span data-fs-error="message" class="form-error"></span>
+          </label>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <button type="submit" class="btn btn-primary" data-fs-submit-btn>Enviar y agendar demo</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-modal" class="modal">
+    <div class="modal-body">
+      <button type="button" id="close-modal" class="modal-close" aria-label="Cerrar">✕</button>
+      <span id="modal-badge" class="badge"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" class="muted"></p>
+      <ul id="modal-stack" class="stack-list"></ul>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Enlace Core — Tecnología &amp; Desarrollo</span>
+      <span class="muted">HTML5 · CSS3 · JavaScript</span>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/573217211866?text=Hola%20Enlace%20Core%2C%20quiero%20agendar%20una%20demo%20para%20mi%20proyecto."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+    aria-label="Escribir por WhatsApp a Enlace Core"
+  >
+    WhatsApp
+  </a>
+
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#demo-form', formId: 'mzegwjpe' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
