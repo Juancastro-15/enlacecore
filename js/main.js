@@ -10,6 +10,12 @@ const projects = [
     demoUrl: "https://juancastro-ruiz.vercel.app/",
     repoUrl: "",
     privateCode: false,
+    gallery: [
+      { src: "assets/projects/portafolio-pro/1.png", caption: "Portada principal del portafolio" },
+      { src: "assets/projects/portafolio-pro/2.png", caption: "Sección de proyectos y enfoque" },
+      { src: "assets/projects/portafolio-pro/3.png", caption: "Detalle técnico y experiencia" },
+      { src: "assets/projects/portafolio-pro/4.png", caption: "Contacto y vista responsive" },
+    ],
   },
   {
     id: "gestion-inmobiliaria",
@@ -22,6 +28,15 @@ const projects = [
     demoUrl: "https://control-hotel.vercel.app/",
     repoUrl: "",
     privateCode: true,
+    gallery: [
+      { src: "assets/projects/gestion-inmobiliaria/1.png", caption: "Vista general del sistema" },
+      { src: "assets/projects/gestion-inmobiliaria/2.png", caption: "Selección y acceso por edificio" },
+      { src: "assets/projects/gestion-inmobiliaria/3.png", caption: "Autenticación y control por roles" },
+      { src: "assets/projects/gestion-inmobiliaria/4.png", caption: "Gestión de usuarios y credenciales" },
+      { src: "assets/projects/gestion-inmobiliaria/5.png", caption: "Operación y trazabilidad" },
+      { src: "assets/projects/gestion-inmobiliaria/6.png", caption: "Panel administrativo y registros" },
+      { src: "assets/projects/gestion-inmobiliaria/7.png", caption: "Configuración y estado" },
+    ],
   },
   {
     id: "jehova-es-gloria",
@@ -34,6 +49,14 @@ const projects = [
     demoUrl: "https://jehovaesgloria.vercel.app/",
     repoUrl: "",
     privateCode: true,
+    gallery: [
+      { src: "assets/projects/jehova-es-gloria/1.png", caption: "Inicio del portal congregacional" },
+      { src: "assets/projects/jehova-es-gloria/2.png", caption: "Prédicas y contenido en tiempo real" },
+      { src: "assets/projects/jehova-es-gloria/3.png", caption: "Eventos y solicitudes ministeriales" },
+      { src: "assets/projects/jehova-es-gloria/4.png", caption: "Panel privado con JWT y roles" },
+      { src: "assets/projects/jehova-es-gloria/5.png", caption: "Módulo contable y reportes" },
+      { src: "assets/projects/jehova-es-gloria/6.png", caption: "Exportación y administración" },
+    ],
   },
   {
     id: "cuestage",
@@ -46,6 +69,13 @@ const projects = [
     demoUrl: "https://cuestage-two.vercel.app/",
     repoUrl: "",
     privateCode: false,
+    gallery: [
+      { src: "assets/projects/cuestage/1.png", caption: "Panel de grupos y setlists" },
+      { src: "assets/projects/cuestage/2.png", caption: "Stage Mode con transposición en vivo" },
+      { src: "assets/projects/cuestage/3.png", caption: "Calendario y bloqueos de disponibilidad" },
+      { src: "assets/projects/cuestage/4.png", caption: "Roles, permisos y equipo" },
+      { src: "assets/projects/cuestage/5.png", caption: "Afinador y exportación a PDF" },
+    ],
   },
 ];
 
@@ -54,6 +84,12 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const modal = document.getElementById("project-modal");
 const closeModalBtn = document.getElementById("close-modal");
 const modalBadge = document.getElementById("modal-badge");
+const modalGallery = document.getElementById("modal-gallery");
+const modalImage = document.getElementById("modal-image");
+const modalCaption = document.getElementById("modal-caption");
+const modalThumbs = document.getElementById("modal-thumbs");
+const galleryPrevBtn = document.getElementById("gallery-prev");
+const galleryNextBtn = document.getElementById("gallery-next");
 const modalTitle = document.getElementById("modal-title");
 const modalDesc = document.getElementById("modal-desc");
 const modalStack = document.getElementById("modal-stack");
@@ -63,6 +99,9 @@ const navToggle = document.getElementById("nav-toggle");
 const mainNav = document.getElementById("main-nav");
 const progressBar = document.getElementById("scroll-progress-bar");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let activeGallery = [];
+let activeSlide = 0;
 
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
@@ -86,6 +125,16 @@ mainNav?.querySelectorAll("a").forEach((link) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     setNavState(false);
+    return;
+  }
+
+  if (!modal?.open || activeGallery.length <= 1) return;
+  if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    renderGallerySlide(activeSlide - 1);
+  } else if (e.key === "ArrowRight") {
+    e.preventDefault();
+    renderGallerySlide(activeSlide + 1);
   }
 });
 
@@ -131,6 +180,10 @@ function observeReveals() {
   });
 }
 
+function getCoverImage(p) {
+  return p.cover || p.image || p.gallery?.[0]?.src || "";
+}
+
 function renderProjects(filter = "all") {
   if (!grid) return;
 
@@ -140,9 +193,11 @@ function renderProjects(filter = "all") {
       : projects.filter((p) => p.category === filter);
 
   grid.innerHTML = list
-    .map(
-      (p) => `
+    .map((p) => {
+      const cover = getCoverImage(p);
+      return `
       <article class="card project-card">
+        ${cover ? `<img src="${cover}" alt="Captura de ${p.title}" class="project-thumb" loading="lazy" />` : ""}
         <div class="project-top">
           <span class="badge">${p.badge}</span>
           ${p.privateCode ? `<span class="badge badge-muted">Código Privado</span>` : ""}
@@ -156,11 +211,36 @@ function renderProjects(filter = "all") {
           Ver ficha técnica
         </button>
       </article>
-    `
-    )
+    `;
+    })
     .join("");
 
   observeReveals();
+}
+
+function renderGallerySlide(index) {
+  if (!activeGallery.length || !modalImage) return;
+
+  activeSlide = (index + activeGallery.length) % activeGallery.length;
+  const item = activeGallery[activeSlide];
+
+  modalImage.src = item.src;
+  modalImage.alt = item.caption || `Captura ${activeSlide + 1}`;
+
+  if (modalCaption) {
+    const label = item.caption ? `${item.caption} ` : "";
+    modalCaption.textContent = `${label}(${activeSlide + 1} / ${activeGallery.length})`;
+  }
+
+  const showNav = activeGallery.length > 1;
+  if (galleryPrevBtn) galleryPrevBtn.hidden = !showNav;
+  if (galleryNextBtn) galleryNextBtn.hidden = !showNav;
+
+  modalThumbs?.querySelectorAll(".gallery-thumb-btn").forEach((btn, i) => {
+    const isActive = i === activeSlide;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
 }
 
 function openModal(projectId) {
@@ -171,6 +251,39 @@ function openModal(projectId) {
   modalTitle.textContent = p.title;
   modalDesc.textContent = p.description;
   modalStack.innerHTML = p.stack.map((tech) => `<li>${tech}</li>`).join("");
+
+  activeGallery = p.gallery?.length
+    ? p.gallery
+    : getCoverImage(p)
+      ? [{ src: getCoverImage(p), caption: p.title }]
+      : [];
+
+  if (modalGallery) {
+    if (activeGallery.length) {
+      modalGallery.hidden = false;
+      if (modalThumbs) {
+        modalThumbs.innerHTML = activeGallery
+          .map(
+            (g, i) => `
+            <button
+              type="button"
+              class="gallery-thumb-btn"
+              role="tab"
+              aria-selected="false"
+              data-slide="${i}"
+              aria-label="Ver captura ${i + 1}"
+            >
+              <img src="${g.src}" alt="" loading="lazy" />
+            </button>`
+          )
+          .join("");
+      }
+      renderGallerySlide(0);
+    } else {
+      modalGallery.hidden = true;
+      modalImage?.removeAttribute("src");
+    }
+  }
 
   const buttons = [];
   if (p.demoUrl) {
@@ -189,6 +302,16 @@ function openModal(projectId) {
   modalActions.innerHTML = buttons.join("");
   modal.showModal();
 }
+
+galleryPrevBtn?.addEventListener("click", () => renderGallerySlide(activeSlide - 1));
+galleryNextBtn?.addEventListener("click", () => renderGallerySlide(activeSlide + 1));
+
+modalThumbs?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-slide]");
+  if (btn) {
+    renderGallerySlide(Number(btn.dataset.slide));
+  }
+});
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {

@@ -224,6 +224,17 @@
     <div class="modal-body">
       <button type="button" id="close-modal" class="modal-close" aria-label="Cerrar">✕</button>
       <span id="modal-badge" class="badge"></span>
+
+      <div id="modal-gallery" class="modal-gallery" hidden>
+        <div class="gallery-stage">
+          <img id="modal-image" class="modal-image" alt="" />
+          <button type="button" id="gallery-prev" class="gallery-nav prev" aria-label="Captura anterior">‹</button>
+          <button type="button" id="gallery-next" class="gallery-nav next" aria-label="Siguiente captura">›</button>
+        </div>
+        <p id="modal-caption" class="gallery-caption"></p>
+        <div id="modal-thumbs" class="gallery-thumbs" role="tablist" aria-label="Miniaturas del proyecto"></div>
+      </div>
+
       <h3 id="modal-title"></h3>
       <p id="modal-desc" class="muted"></p>
       <ul id="modal-stack" class="stack-list"></ul>
