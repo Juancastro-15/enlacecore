@@ -61,6 +61,8 @@ const modalActions = document.getElementById("modal-actions");
 const yearEl = document.getElementById("year");
 const navToggle = document.getElementById("nav-toggle");
 const mainNav = document.getElementById("main-nav");
+const progressBar = document.getElementById("scroll-progress-bar");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
@@ -86,6 +88,48 @@ document.addEventListener("keydown", (e) => {
     setNavState(false);
   }
 });
+
+function updateScrollProgress() {
+  if (!progressBar) return;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? Math.min(window.scrollY / docHeight, 1) : 0;
+  progressBar.style.transform = `scaleX(${progress})`;
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+updateScrollProgress();
+
+const revealObserver = prefersReducedMotion
+  ? null
+  : new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+
+function observeReveals() {
+  const targets = document.querySelectorAll(
+    ".hero-copy, .hero-card, .section-head, .card, .contact-box"
+  );
+
+  targets.forEach((el, index) => {
+    if (prefersReducedMotion) {
+      el.classList.add("is-visible");
+      return;
+    }
+    if (!el.classList.contains("reveal")) {
+      el.style.setProperty("--reveal-delay", `${Math.min((index % 3) * 70, 210)}ms`);
+      el.classList.add("reveal");
+      revealObserver?.observe(el);
+    }
+  });
+}
 
 function renderProjects(filter = "all") {
   if (!grid) return;
@@ -115,6 +159,8 @@ function renderProjects(filter = "all") {
     `
     )
     .join("");
+
+  observeReveals();
 }
 
 function openModal(projectId) {

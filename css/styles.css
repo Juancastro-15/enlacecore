@@ -46,6 +46,27 @@ a {
   padding: 0 1.25rem;
 }
 
+/* Barra de progreso de scroll */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 40;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
 /* Header */
 .site-header {
   position: sticky;
@@ -108,6 +129,7 @@ a {
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 500;
+  transition: color 0.2s ease;
 }
 
 .nav a:hover {
@@ -125,6 +147,15 @@ a {
   cursor: pointer;
 }
 
+.nav-toggle-icon {
+  display: inline-block;
+  transition: transform 0.22s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+  transform: rotate(90deg);
+}
+
 /* Botones */
 .btn {
   display: inline-flex;
@@ -138,7 +169,15 @@ a {
   font-size: 0.92rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .btn:disabled {
@@ -154,6 +193,7 @@ a {
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #04101a;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
 }
 
 .btn-ghost {
@@ -211,6 +251,13 @@ a {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1rem;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 16px 36px rgba(2, 8, 18, 0.45);
 }
 
 .hero-banner {
@@ -233,6 +280,12 @@ a {
   background: rgba(56, 189, 248, 0.12);
   color: var(--text);
   border: 1px solid rgba(56, 189, 248, 0.25);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.pill-list li:hover {
+  transform: translateY(-1px);
+  border-color: rgba(52, 211, 153, 0.45);
 }
 
 /* Secciones */
@@ -270,6 +323,13 @@ a {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.35rem;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 14px 32px rgba(2, 8, 18, 0.45);
 }
 
 .card h3 {
@@ -280,6 +340,19 @@ a {
 .card p {
   color: var(--muted);
   font-size: 0.94rem;
+}
+
+/* Reveal al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Filtros */
@@ -297,6 +370,12 @@ a {
   color: var(--muted);
   font-size: 0.85rem;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: rgba(56, 189, 248, 0.35);
 }
 
 .filter-btn.is-active {
@@ -316,6 +395,12 @@ a {
   grid-template-columns: 1fr 1.1fr;
   gap: 2rem;
   align-items: start;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.contact-box:hover {
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 14px 32px rgba(2, 8, 18, 0.35);
 }
 
 .form {
@@ -340,6 +425,7 @@ a {
   background: var(--bg);
   color: var(--text);
   font: inherit;
+  transition: border-color 0.2s ease;
 }
 
 .form input:focus,
@@ -463,6 +549,21 @@ a {
   backdrop-filter: blur(4px);
 }
 
+.modal[open] .modal-body {
+  animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .modal-body {
   position: relative;
   padding: 1.75rem;
@@ -549,5 +650,30 @@ a {
 @media (max-width: 600px) {
   .brand-text small {
     display: none;
+  }
+}
+
+/* Preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card:hover,
+  .hero-card:hover,
+  .btn:hover:not(:disabled),
+  .pill-list li:hover,
+  .whatsapp-float:hover {
+    transform: none;
+  }
+
+  .modal[open] .modal-body {
+    animation: none;
   }
 }
